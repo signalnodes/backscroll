@@ -4,7 +4,7 @@
 
 Backscroll is a self-hostable, Postgres-backed Discord ingestion and retrieval stack. It connects to Discord, backfills message history into a clean Postgres schema, and gives you fast full-text search, filtering, export, and a reliable foundation for downstream analytics or AI workflows.
 
-It is **infrastructure**, not a product. No agents, no AI summaries, no decision-making — just solid data ingestion and retrieval you can build on top of.
+It is **infrastructure**, not a product. No agents, no AI summaries, no decision-making -- just solid data ingestion and retrieval you can build on top of.
 
 ---
 
@@ -13,7 +13,7 @@ It is **infrastructure**, not a product. No agents, no AI summaries, no decision
 - Connects to Discord via a bot token (REST API, no Gateway required for backfill)
 - Ingests full message history for any channel or guild you have access to
 - Stores everything in Postgres with a clean, queryable schema
-- Supports resumable sync — safe to interrupt and restart
+- Supports resumable sync -- safe to interrupt and restart
 - Incrementally syncs new messages after initial backfill
 - Full-text search across messages with channel, author, and time filters
 - Exports messages as JSON or NDJSON for downstream pipelines
@@ -31,7 +31,7 @@ It is **infrastructure**, not a product. No agents, no AI summaries, no decision
 ### 2. Install
 
 ```bash
-git clone https://github.com/your-username/backscroll.git
+git clone https://github.com/signalnodes/backscroll.git
 cd backscroll
 npm install
 npm run build
@@ -133,7 +133,7 @@ backscroll sync --guild 1234567890123456789 --concurrency 5
 backscroll sync --guild 1234567890123456789 --dry-run
 ```
 
-Sync is resumable — if interrupted, the next run continues from where it left off.
+Sync is resumable -- if interrupted, the next run continues from where it left off.
 
 ### `backscroll status`
 
@@ -158,13 +158,13 @@ backscroll search "release" --limit 50 --json
 ```
 
 Flags:
-- `--channel <id>` — filter by channel (repeatable)
-- `--author <id>` — filter by author
-- `--after <date>` — messages after date (YYYY-MM-DD or ISO8601)
-- `--before <date>` — messages before date
-- `--context <n>` — show N messages before/after each match
-- `--limit <n>` — max results (default: 25)
-- `--json` — JSON output
+- `--channel <id>` -- filter by channel (repeatable)
+- `--author <id>` -- filter by author
+- `--after <date>` -- messages after date (YYYY-MM-DD or ISO8601)
+- `--before <date>` -- messages before date
+- `--context <n>` -- show N messages before/after each match
+- `--limit <n>` -- max results (default: 25)
+- `--json` -- JSON output
 
 ### `backscroll export`
 
@@ -184,7 +184,7 @@ backscroll export --channel 111111111111111111 | jq '.content'
 backscroll export --after 2024-01-01 --before 2024-06-01 --output h1-2024.ndjson
 ```
 
-NDJSON output is streamed in batches — memory-efficient for large exports.
+NDJSON output is streamed in batches -- memory-efficient for large exports.
 
 ### `backscroll stats`
 
